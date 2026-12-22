@@ -1,0 +1,14 @@
+{
+  "name": "suraj-singh-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal portfolio of Suraj Singh — E-Commerce QA Lead & Operations Executive, verified with Playwright JS/TS smoke tests.",
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Suraj Singh — E-Commerce QA Lead & Operations Executive",
+  "short_name": "Suraj Singh",
+  "description": "Portfolio of Suraj Singh, E-Commerce QA Lead & Operations Executive specializing in Adobe AEM, Magento, OMS, payment gateways, API testing, and Playwright JS/TS.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080d17",
+  "theme_color": "#080d17",
+  "icons": [
+    {
+      "src": "img/hero-studio.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
