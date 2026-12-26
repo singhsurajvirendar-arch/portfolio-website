@@ -184,7 +184,7 @@
   const roleTypedEl = document.getElementById('roleTyped');
   const roles = [
     'E-Commerce QA Lead & Operations Executive',
-    'Payment Gateway Specialist (Juspay · Pine Labs)',
+    'Payment & Checkout Specialist (Juspay · Pine Labs · PayU · GoKwik)',
     'Adobe AEM, Magento & OMS',
     'Manual, API & AI-Assisted QA Engineer',
   ];
@@ -352,7 +352,7 @@
     login: {
       code: 'STAGE 01 · AUTH-FLOW',
       title: 'Login, OTP & Session Integrity',
-      desc: 'Validates customer sign-in, OTP/session expiry, guest-to-user cart merge, and account data synchronization across web and mobile surfaces.',
+      desc: 'Validate customer sign-in, OTP/session expiry, guest-to-user cart merge, and account data synchronization across web and mobile surfaces.',
       checks: [
         'OTP delivery, retry limits & token expiry handling',
         'Guest cart persistence after authenticated login',
@@ -361,59 +361,60 @@
       tools: ['Adobe AEM', 'BrowserStack', 'Postman'],
     },
     search: {
-      code: 'STAGE 02 · DISCOVERY',
-      title: 'Search, Filters & Product Catalog',
-      desc: 'Verifies catalog indexing, SKU availability, dynamic price sync, category filters, and pin-code serviceability across front-end and back-end layers.',
+      code: 'STAGE 02 · SEARCH-UNBXD',
+      title: 'Search, Filters & Unbxd Catalog',
+      desc: 'Validate Unbxd search results, product mapping, filters, facets, sorting, and zero-result queries across PLP, SLP, and CLP, reviewing weekly search reports with business teams.',
       checks: [
-        'Search relevance, typo tolerance & faceted filter combinations',
-        'Real-time pricing, stock & pin-code delivery validation',
-        'Content and banner rendering accuracy across AEM pages',
+        'Search relevance, product mapping, filters, facets & sorting on PLP/SLP/CLP',
+        'Weekly search report review targeting high-volume & zero-result queries',
+        'Dynamic pricing, SKU stock & pin-code serviceability validation',
       ],
-      tools: ['Adobe AEM', 'Magento', 'SQL'],
+      tools: ['Unbxd', 'Adobe AEM', 'Magento', 'MDM'],
     },
     cart: {
-      code: 'STAGE 03 · CART-OFFERS',
-      title: 'Cart Logic & Promotional Offers',
-      desc: 'Tests bundle rules, bank/instant discount calculations, coupon stacking limits, exchange values, and cart quantity edge cases.',
+      code: 'STAGE 03 · CART-OFFER',
+      title: 'Cart Logic, Bank & GoKwik Offers',
+      desc: 'Create and manage 8–10 bank offers monthly and GoKwik offers—testing BIN eligibility, coupons, loyalty points, instant discounts, velocity, T&C, and exchange values.',
       checks: [
-        'Promotional offer logic & instant cashback rule accuracy',
-        'Exchange value integration & eligibility checks with Cashify',
-        'Quantity limits, out-of-stock removal & tax breakdown checks',
+        'Bank & GoKwik offer validity: BIN, discount, velocity, EMI & T&C rules',
+        'Coupons, loyalty points & instant cashback calculation accuracy',
+        'Cashify exchange data verification with and without bonus',
       ],
-      tools: ['Magento', 'Cashify', 'Postman'],
+      tools: ['GoKwik', 'Magento', 'Cashify', 'Postman'],
     },
     checkout: {
       code: 'STAGE 04 · CHECKOUT-UAT',
-      title: 'Checkout Flow & Address Validation',
-      desc: 'Protects conversion-critical checkout steps including address selection, GST billing fields, delivery slot assignment, and order review summaries.',
+      title: 'GoKwik Checkout & Address Validation',
+      desc: 'Protect conversion-critical checkout journeys across GoKwik, address selection, GST billing fields, loyalty points, delivery slots, and order review summaries.',
       checks: [
-        'Shipping vs billing address, GST invoice & contact validation',
+        'GoKwik checkout, coupons, loyalty points & Cashify integration flows',
         'Final payable amount consistency across UI and API payloads',
         'Edge-case UAT checks catching 1–3 critical defects per cycle',
       ],
-      tools: ['BrowserStack', 'Jira', 'ProofHub'],
+      tools: ['GoKwik', 'BrowserStack', 'ProofHub', 'Jira'],
     },
     payment: {
       code: 'STAGE 05 · GATEWAY-ROUTING',
-      title: 'Payment Routing & Offer Configuration',
-      desc: 'Configures and validates smart payment routing, EMI/no-cost EMI options, retry flows, and webhook callbacks across multiple payment gateways.',
+      title: 'Payment Routing & Partner Coordination',
+      desc: 'Validate payment flows, BIN eligibility, EMI options, and transaction velocity—coordinating with Juspay, PayU, Pine Labs, and GoKwik on failures and offer discrepancies.',
       checks: [
-        'Payment routing rules configured across Juspay & Pine Labs',
+        'Payment failures, EMI, instant discount & config triage with partners',
         'Success, failure, pending & timeout callback reconciliation',
-        'EMI, card, UPI & instant offer accuracy before go-live',
+        'Transaction velocity, BIN rules & offer accuracy before go-live',
       ],
-      tools: ['Juspay', 'Pine Labs', 'Cashify'],
+      tools: ['Juspay', 'PayU', 'Pine Labs', 'GoKwik'],
     },
     oms: {
       code: 'STAGE 06 · OMS-OPS',
-      title: 'OMS Sync & Production Oversight',
-      desc: 'Ensures placed orders sync reliably into OMS, monitors production data integrity, and resolves live client or end-user issues rapidly.',
+      title: 'OMS, Exchange Ops, MIS & Escalations',
+      desc: 'Run 2–3× daily website sanity checks, manage Cashify pickup follow-ups and OMS order generation, prepare MIS/order reports in Microsoft Excel, and resolve customer escalations.',
       checks: [
-        'Order creation, cancellation, refund & invoice sync in OMS',
-        'Production data oversight verified via SQL & API logs',
-        'End-to-end defect lifecycle managed in Jira & ProofHub',
+        '2–3× daily website sanity checks & continuous live flow monitoring',
+        'Cashify exchange OMS order sync, pickup follow-ups & delay escalations',
+        'Order reports, MIS trackers & data validation in Microsoft Excel / SQL',
+        'Customer, order, login & verified profile/mobile request resolution',
       ],
-      tools: ['OMS', 'SQL', 'Jira', 'ProofHub'],
+      tools: ['OMS', 'VS Care CMS', 'Microsoft Excel / MIS', 'ProofHub', 'SQL'],
     },
   };
 
@@ -515,15 +516,27 @@
       title: 'Omni-Channel E-Commerce & Payment QA',
       org: 'Vijay Sales · Mumbai, India',
       summary:
-        'End-to-end quality assurance leadership and operations oversight across Website, Adobe AEM, Magento (Adobe Commerce), and OMS—covering login, search, cart, checkout, payment gateways, and live production support.',
+        'End-to-end E-Commerce QA & Operations across Adobe AEM, Magento (Adobe Commerce), MDM, OMS, Unbxd, and GoKwik—covering 2–3× daily sanity checks, bank/GoKwik offers, Cashify exchange ops, MIS reporting, and customer escalation resolution.',
       bullets: [
-        'Configured payment routing and promotional offer logic across Juspay, Pine Labs, and Cashify to improve checkout accuracy and transaction reliability.',
-        'Catch 1–3 critical defects per UAT cycle prior to release, reducing post-release defect leakage.',
-        'Generate 10–25 regression test cases per cycle using AI-assisted workflows to scale test coverage efficiently.',
-        'Resolved live production issues via direct client and end-user support, protecting customer experience.',
-        'Mentored QA team members, reviewed test cases, and managed defect lifecycles in Jira and ProofHub.',
+        'Perform 2–3× daily website sanity checks across login, search, checkout, payment, and order placement to maintain site stability.',
+        'Create and manage 8–10 bank offers monthly plus GoKwik offers, validating BIN eligibility, discounts, EMI options, velocity, T&C, and validity.',
+        'Validate Unbxd search results, product mapping, filters, facets, sorting, and zero-result queries across PLP, SLP, and CLP; review weekly search reports.',
+        'Manage Cashify exchange ops—verifying bonus/non-bonus exchange data, coordinating OMS order generation, tracking pending pickups, and escalating delays.',
+        'Coordinate with Juspay, PayU, Pine Labs, and GoKwik on payment failures, EMI/instant discount discrepancies, and configuration issues.',
+        'Catch 1–3 critical defects per UAT cycle and generate 10–25 regression test cases per cycle using AI tools (ChatGPT & Gemini).',
+        'Prepare order reports and MIS trackers in Microsoft Excel while resolving customer, order, payment, login, and verified account requests.',
+        'Mentor QA teammates and track defects with evidence/repro steps through verified closure in ProofHub and Jira.',
       ],
-      tools: ['Adobe AEM', 'Magento', 'OMS', 'Juspay', 'Pine Labs', 'Cashify', 'BrowserStack', 'SQL', 'Postman', 'Jira', 'ProofHub'],
+      checklistTitle: 'Live Vijay Sales KPI & Daily Sanity Matrix',
+      checklist: [
+        { area: 'Website Sanity', check: 'Login, search, checkout, payment & order placement flows', status: '2–3× DAILY' },
+        { area: 'Search (Unbxd)', check: 'PLP/SLP/CLP mapping, filters, facets & zero-result queries', status: 'WEEKLY' },
+        { area: 'Bank & GoKwik', check: 'BIN, discount, EMI, loyalty points, velocity, T&C & validity', status: '8–10 / MO' },
+        { area: 'Payments', check: 'Juspay, PayU, Pine Labs & GoKwik failure/offer triage', status: 'ONGOING' },
+        { area: 'Exchange & OMS', check: 'Cashify bonus data, OMS order gen & pending pickup tracking', status: 'DAILY' },
+        { area: 'MIS & Support', check: 'Excel order reports, escalations & verified account requests', status: 'DAILY' },
+      ],
+      tools: ['Adobe AEM', 'Magento', 'MDM', 'OMS', 'Unbxd', 'GoKwik', 'Juspay', 'PayU', 'Pine Labs', 'Cashify', 'VS Care CMS', 'ProofHub', 'Jira', 'Microsoft Excel / MIS', 'ChatGPT', 'Gemini'],
       link: null,
     },
     expertscoder: {
@@ -563,6 +576,9 @@
   const modalOrg = document.getElementById('modalOrg');
   const modalSummary = document.getElementById('modalSummary');
   const modalBullets = document.getElementById('modalBullets');
+  const modalChecklistWrap = document.getElementById('modalChecklistWrap');
+  const modalChecklistTitle = document.getElementById('modalChecklistTitle');
+  const modalChecklist = document.getElementById('modalChecklist');
   const modalTools = document.getElementById('modalTools');
   const modalFooter = document.getElementById('modalFooter');
   let lastFocusedEl = null;
@@ -577,6 +593,21 @@
     modalOrg.textContent = data.org;
     modalSummary.textContent = data.summary;
     modalBullets.innerHTML = data.bullets.map((b) => `<li>${b}</li>`).join('');
+    if (modalChecklistWrap && modalChecklist && modalChecklistTitle) {
+      if (Array.isArray(data.checklist) && data.checklist.length) {
+        modalChecklistTitle.textContent = data.checklistTitle || 'Daily Sanity Checklist';
+        modalChecklist.innerHTML = data.checklist
+          .map(
+            (row) =>
+              `<div class="checklist-row"><span class="cl-area">${row.area}</span><span class="cl-check">${row.check}</span><span class="cl-badge">${row.status}</span></div>`
+          )
+          .join('');
+        modalChecklistWrap.hidden = false;
+      } else {
+        modalChecklistWrap.hidden = true;
+        modalChecklist.innerHTML = '';
+      }
+    }
     modalTools.innerHTML = data.tools.map((t) => `<span class="chip">${t}</span>`).join('');
 
     modalFooter.innerHTML = '';
@@ -913,7 +944,7 @@
 
     if (active) {
       if (prefersReducedMotion) {
-        showToast('Auto Scroll disabled because Reduced Motion is enabled.');
+        showToast('Auto Scroll is disabled because Reduced Motion is enabled.');
         setAutoScroll(false);
         return;
       }

@@ -1964,6 +1964,109 @@ ul {
   color: #ffffff;
 }
 
+/* Currently Learning Strip */
+.learning-strip {
+  margin-top: 36px;
+  padding: 24px 28px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-solid);
+  border: 1px dashed var(--border-strong);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.learning-head h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  margin-top: 4px;
+}
+
+.learning-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.learn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--radius-full);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.learn-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  box-shadow: 0 0 0 3px var(--accent-2-soft);
+}
+
+/* Modal Daily Sanity Checklist */
+.modal-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.checklist-row {
+  display: grid;
+  grid-template-columns: 118px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+}
+
+.cl-area {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.cl-check {
+  color: var(--text-secondary);
+}
+
+.cl-badge {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  background: var(--accent-soft);
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .learning-strip {
+    padding: 20px;
+  }
+
+  .checklist-row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .cl-check {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+}
+
 /* ==========================================================================
    Contact Section
    ========================================================================== */
